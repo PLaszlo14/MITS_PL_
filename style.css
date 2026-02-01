@@ -1,0 +1,558 @@
+/* --- Változók és Alapbeállítások --- */
+:root {
+    --bg: #050505;
+    --card-bg: #111111;
+    --accent: #ffffff;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1a1;
+    --border: #222222;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Navigáció --- */
+.main-header {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span { color: #555; }
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.main-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.main-nav a:hover, .main-nav a.active {
+    color: var(--text-primary);
+}
+
+.link-btn {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--text-primary);
+    padding-bottom: 2px;
+}
+
+/* --- Hero Szekció --- */
+.hero {
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.status-bar {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    color: #4ade80;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.text-gradient {
+    color: #666; /* Visszafogott, elegáns kiemelés */
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 3rem;
+}
+
+/* --- Gombok --- */
+.btn {
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--text-primary);
+    color: var(--bg);
+}
+
+.btn-primary:hover {
+    background: #dddddd;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    margin-left: 1rem;
+}
+
+.btn-outline:hover {
+    background: var(--border);
+}
+
+/* --- Funkciók / Kártyák --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 3.5rem 2.5rem;
+    transition: var(--transition);
+    text-align: left;
+}
+
+.card-line {
+    width: 30px;
+    height: 1px;
+    background: var(--text-primary);
+    margin-bottom: 2rem;
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.card:hover {
+    border-color: #444;
+}
+
+/* --- Lábléc --- */
+.main-footer {
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* --- Reszponzivitás (Breakpoints) --- */
+
+/* Mobil (360x640) */
+@media (max-width: 767px) {
+    .main-nav { display: none; } /* Mobilmenü elrejtve a példában */
+    h1 { font-size: 2.5rem; }
+    .btn-outline { margin-left: 0; margin-top: 1rem; width: 100%; text-align: center; }
+    .btn-primary { width: 100%; text-align: center; }
+}
+
+/* Tablet (768x1024) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Desktop (1920x1080) */
+@media (min-width: 1920px) {
+    .container { max-width: 1400px; }
+    body { font-size: 18px; }
+}
+/* --- Új Háttér elemek --- */
+.bg-pattern {
+    /* Sötét háttér + finom szürke rácsháló */
+    background-color: #050505;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.glow-point {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* --- Árazás: Lista alapú elrendezés --- */
+.pricing-header-alt {
+    padding: 80px 0 40px;
+    text-align: left; /* Nem középre zárt, hanem balra */
+}
+
+.pricing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.price-row {
+    background: rgba(17, 17, 17, 0.7);
+    border: 1px solid #222;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1.5fr 2fr 1fr 1fr;
+    align-items: center;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.price-row:hover {
+    border-color: #444;
+    background: rgba(25, 25, 25, 0.8);
+}
+
+.price-row.featured {
+    border-color: rgba(56, 189, 248, 0.5);
+    background: rgba(30, 41, 59, 0.3);
+}
+
+.price-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.price-info p {
+    color: #777;
+    font-size: 0.85rem;
+}
+
+.price-features-alt {
+    display: flex;
+    gap: 20px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.price-features-alt span {
+    border-left: 1px solid #333;
+    padding-left: 15px;
+}
+
+.price-value {
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-align: right;
+    padding-right: 20px;
+}
+
+/* --- Gombok az új elrendezéshez --- */
+.btn-sm {
+    padding: 10px 20px;
+    border: 1px solid #333;
+    color: white;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 4px;
+    display: block;
+}
+
+.btn-sm.primary {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+
+
+/* --- Új Háttér Dizájn --- */
+body {
+    background-color: #050505;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden; /* Megakadályozza az oldalsó görgetést a kör miatt */
+}
+
+/* A nagy izzó kör a jobb alsó sarokban */
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -150px; /* Kilóg az oldalról a természetesebb hatásért */
+    right: -150px;
+    width: 600px;
+    height: 600px;
+    /* Kékes-lilás derengés, ami 0%-nál 10% látható, 70%-nál már teljesen átlátszó */
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1; /* Minden tartalom mögé kerül */
+    pointer-events: none; /* Nem lehet rákattintani, nem zavarja a gombokat */
+}
+
+/* Opcionális: egy második, kisebb kör a bal felső sarokba a balansz miatt */
+body::before {
+    content: "";
+    position: fixed;
+    top: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+/* --- Termék Oldal Specifikus Háttér --- */
+.product-page {
+    background-color: #050505;
+    /* Pontrácsos háttér minta */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 30px 30px;
+}
+
+/* A kért nagy kör a jobb alsó sarokban (itt is érvényesül) */
+.product-page::after {
+    content: "";
+    position: fixed;
+    bottom: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Termék Elrendezés --- */
+.product-hero {
+    padding: 100px 0 50px;
+}
+
+.product-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-bottom: 100px;
+}
+
+.product-item {
+    background: rgba(15, 15, 15, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px;
+    transition: var(--transition);
+}
+
+.product-item:hover {
+    border-color: #333;
+    transform: translateX(10px); /* Oldalra mozdul el a lefelé helyett */
+}
+
+.tag {
+    font-family: monospace;
+    color: #4ade80;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.product-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.product-content p {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+/* Specifikáció lista elrendezése */
+.spec-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+}
+
+.spec-list li {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.spec-list li span {
+    display: block;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* Reszponzivitás */
+@media (max-width: 768px) {
+    .product-item:hover {
+        transform: translateY(-5px);
+    }
+    .spec-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* --- Biztosított Csapat Rács --- */
+.team-grid {
+    display: grid !important; /* Kényszerített rács */
+    grid-template-columns: repeat(3, 1fr); /* 3 egyenlő oszlop desktopon */
+    gap: 30px;
+    margin: 40px 0;
+    width: 100%; /* Hogy ne csússzon balra */
+}
+
+.member-card {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* A nagy kártya javítása */
+.member-card.large {
+    grid-column: span 2; /* Két oszlopot foglal el */
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Monogramok pozicionálása, hogy ne tolják el a szöveget */
+.member-initials {
+    font-size: 4rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.03);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    user-select: none;
+}
+
+.member-info {
+    position: relative;
+    z-index: 2; /* A szöveg legyen felül */
+}
+
+/* --- Mobilos nézet javítása (hogy ne legyen egymás hegyén-hátán) --- */
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr; /* Mobilon egy oszlop */
+    }
+    .member-card.large {
+        grid-column: span 1;
+        flex-direction: column;
+    }
+}
+.product-image {
+    display: block;
+    width: 100%;       /* Kitölti a rendelkezésre álló helyet */
+    max-width: 500px;  /* Nem engedi túl nagyra nőni */
+    height: auto;
+    padding: 11px;
+    margin-right: 15px;
+    
+    /* TÉRköz: 30px távolság a kép ALATT, hogy ne érjen hozzá a szöveg */
+    margin-bottom: 30px; 
+    
+    /* BORDER: egyszerű, vékony, szürke keret */
+    border: 1px solid #333; 
+    
+    /* Finomítások */
+    border-radius: 4px; /* Enyhén lekerekített sarkok */
+    background-color: #111; /* Sötét háttér, ha a kép átlátszó lenne */
+}
+
+/* Ha a kép mellett van a szöveg (Desktopon), akkor oldalsó margó kell */
+@media (min-width: 768px) {
+    .product-item {
+        display: flex;
+        gap: 40px; /* Ez automatikus távolságot tesz a kép és a szöveg közé */
+        align-items: flex-start;
+    }
+    
+    .product-image {
+        margin-bottom: 0; /* Itt már nem alulra kell a hely */
+        flex: 1; /* A kép elfoglalja a hely felét */
+        padding-right: 11px;
+    }
+    
+    .product-content {
+        flex: 1; /* A szöveg elfoglalja a másik felét */
+    }
+}
+.member-card.large img {
+    width: 100%;
+    max-width: 350px; /* <-- Itt állíthatod a kívánt méretet */
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
